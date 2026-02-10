@@ -1,20 +1,13 @@
 <?php
-include 'condb.php';
-
+include "condb.php";
 
 try {
-    $stmt = $conn->prepare("SELECT * FROM travel");
-    $stmt->execute();
-    $sql_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    echo json_encode([
-        "success" => true,
-        "data" => $sql_data
-    ]);
+    $stmt = $conn->query("SELECT * FROM travel");
+    $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    echo json_encode($users);
+    
 } catch (PDOException $e) {
-    echo json_encode([
-        "success" => false,
-        "message" => $e->getMessage()
-    ]);
+    echo json_encode(["error" => $e->getMessage()]);
 }
 ?>
